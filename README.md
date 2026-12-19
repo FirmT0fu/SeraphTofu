@@ -1,0 +1,2 @@
+# SeraphTofu
+FFXIV Projects

@@ -5,244 +5,413 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Seraph Flips" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Seraph Flip Scanner — FFXIV Market Arbitrage</title>
+  <meta name="apple-mobile-web-app-title" content="Seraph Tycoon" />
+  <meta name="theme-color" content="#081126" />
+  <title>Seraph Tycoon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #162032;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.12);
-      --amber: #fbbf24;
-      --red: #f87171;
-      --radius: 14px;
+      --bg-top: #132859;
+      --bg-mid: #081126;
+      --bg-bot: #040814;
+      --panel: rgba(13, 25, 54, 0.94);
+      --panel-inner: rgba(7, 15, 36, 0.8);
+      --gold: #f0c75e;
+      --gold-bright: #ffe699;
+      --gold-border: rgba(240, 199, 94, 0.36);
+      --cyan: #38e8ff;
+      --cyan-bg: rgba(56, 232, 255, 0.14);
+      --emerald: #34f5a4;
+      --emerald-bg: rgba(52, 245, 164, 0.14);
+      --amber: #ffca57;
+      --amber-bg: rgba(255, 202, 87, 0.15);
+      --red: #ff7b89;
+      --text: #f8fafc;
+      --muted: #a8bbd9;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
       color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(56, 232, 255, 0.16), transparent 46%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+      background-attachment: fixed;
       line-height: 1.45;
-      padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    header {
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 1.35rem;
-      margin: 0 0 4px;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    details.settings summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-      list-style: none;
+    /* Header */
+    .brand-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 4px 2px;
+    }
+
+    .job-crest {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1b3a7a 0%, #0b193d 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 0 18px rgba(56, 232, 255, 0.24),
+        inset 0 1px 0 rgba(255, 238, 179, 0.45),
+        inset 0 0 12px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #fff9e0 0%, var(--gold) 65%, #d69c2f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    /* FF-style Panel */
+    .panel {
+      background: var(--panel);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 230, 153, 0.16);
+    }
+
+    /* Primary Mode Switcher */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--panel-inner);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-border);
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 12px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(180deg, rgba(56, 232, 255, 0.24), rgba(18, 86, 168, 0.36));
+      color: #ffffff;
+      border-color: rgba(56, 232, 255, 0.72);
+      box-shadow: 0 0 16px rgba(56, 232, 255, 0.22);
+    }
+
+    .mode-btn[data-mode="crystal"].active {
+      background: linear-gradient(180deg, rgba(240, 199, 94, 0.24), rgba(56, 232, 255, 0.24));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(240, 199, 94, 0.24);
+    }
+
+    /* Collapsible Filter Drawer */
+    details.filters summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       user-select: none;
+      padding: 2px 0;
     }
 
-    details.settings summary::-webkit-details-marker { display: none; }
+    details.filters summary::-webkit-details-marker { display: none; }
 
-    details.settings summary::after {
-      content: "Adjust ▾";
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent);
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
     }
 
-    details.settings[open] summary::after {
-      content: "Hide ▴";
+    .summary-toggle {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-bg);
+      border: 1px solid rgba(56, 232, 255, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .grid {
+    details.filters[open] .summary-toggle::before { content: "Hide"; }
+    details.filters:not([open]) .summary-toggle::before { content: "Edit"; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #dbeafe;
+      background: var(--panel-inner);
+      border: 1px solid rgba(168, 187, 217, 0.24);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .pill strong { color: var(--gold-bright); }
+
+    .filter-body {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(240, 199, 94, 0.2);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 14px;
+      gap: 16px;
     }
 
-    @media (min-width: 560px) {
-      .grid { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 580px) {
+      .filter-body { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: span 2; }
     }
 
     .field label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    .field label span.val {
-      color: var(--text);
+      align-items: baseline;
+      font-size: 0.94rem;
       font-weight: 600;
+      color: #dce7fa;
+      margin-bottom: 8px;
     }
 
-    /* 16px prevents iOS Safari auto-zoom on focus */
-    select, input[type="number"] {
-      width: 100%;
-      font-size: 16px;
-      padding: 10px 12px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      -webkit-appearance: none;
+    .val-badge {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--panel-inner);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 187, 217, 0.25);
+    }
+
+    .seg-btn {
       appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 34px;
-    }
-
-    select:focus, input[type="number"]:focus {
-      border-color: var(--accent);
+    .seg-btn.active {
+      background: linear-gradient(180deg, rgba(56, 232, 255, 0.24), rgba(20, 118, 196, 0.28));
+      color: #ffffff;
+      border-color: rgba(56, 232, 255, 0.65);
+      box-shadow: 0 0 12px rgba(56, 232, 255, 0.18);
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: var(--accent);
-      height: 28px;
+      height: 30px;
       margin: 0;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #082f49;
-      background: var(--accent);
-      border: none;
-      border-radius: 12px;
+      accent-color: var(--cyan);
       cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
     }
 
-    .btn-primary:active { transform: scale(0.99); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    /* Primary Button */
+    .btn-run {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #091229;
+      background: linear-gradient(180deg, #ffe58a 0%, #f0bd42 55%, #cf8f1a 100%);
+      border: 1.5px solid #fff3c4;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow:
+        0 6px 22px rgba(240, 189, 66, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
 
+    .btn-run:active { transform: scale(0.985); }
+    .btn-run:disabled { opacity: 0.6; cursor: not-allowed; filter: saturate(0.6); }
+
+    /* Progress */
     .progress-wrap {
-      margin-top: 12px;
+      margin-top: 14px;
       display: none;
     }
 
     .progress-wrap.active { display: block; }
 
     .progress-track {
-      height: 8px;
-      background: var(--bg);
-      border-radius: 99px;
+      height: 10px;
+      background: var(--panel-inner);
+      border: 1px solid rgba(56, 232, 255, 0.25);
+      border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+      background: linear-gradient(90deg, #0ea5e9 0%, var(--cyan) 65%, #a5f3fc 100%);
+      box-shadow: 0 0 12px rgba(56, 232, 255, 0.6);
       transition: width 0.2s ease;
     }
 
     .status-text {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
     .error-box {
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: #fecaca;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-top: 10px;
+      background: rgba(255, 123, 137, 0.14);
+      border: 1px solid rgba(255, 123, 137, 0.5);
+      color: #ffd5da;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      margin-top: 12px;
       display: none;
     }
 
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 0 0 10px;
+    /* Section Headings */
+    .section-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      margin: 0;
     }
 
     .section-meta {
-      font-size: 0.78rem;
-      font-weight: 400;
+      font-size: 0.86rem;
       color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-meta strong {
+      color: var(--gold-bright);
     }
 
     .fallback-note {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--amber);
-      margin: 0 0 10px;
+      background: rgba(255, 202, 87, 0.1);
+      border: 1px solid rgba(255, 202, 87, 0.3);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 0 0 14px;
     }
 
-    .top5-list {
+    /* Top 3 Flip Cards */
+    .flip-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 12px;
     }
 
     .flip-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      background: var(--panel-inner);
+      border: 1.5px solid rgba(168, 187, 217, 0.24);
+      border-radius: 14px;
+      padding: 15px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
+    .flip-card:active { transform: scale(0.992); }
+
     .flip-card.selected {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.12), rgba(14, 34, 74, 0.94));
+      box-shadow: 0 0 18px rgba(56, 232, 255, 0.16);
     }
 
     .flip-top {
@@ -250,114 +419,276 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .flip-name {
-      font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .rank-tag {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--gold);
     }
 
     .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .badge-green {
-      background: var(--green-bg);
-      color: var(--green);
+    .badge-roi {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 245, 164, 0.4);
     }
 
     .badge-hq {
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--amber);
-      margin-left: 5px;
-      font-size: 0.7rem;
+      background: rgba(255, 202, 87, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(255, 202, 87, 0.45);
+      font-size: 0.74rem;
+      padding: 2px 7px;
     }
 
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .trend-falling {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 232, 255, 0.4);
+    }
+
+    .trend-stable {
+      background: var(--amber-bg);
+      color: var(--gold-bright);
+      border: 1px solid rgba(240, 199, 94, 0.4);
+    }
+
+    .server-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.8rem;
+      margin-bottom: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(168, 187, 217, 0.15);
     }
 
-    .metric-box {
-      background: rgba(15, 23, 42, 0.55);
-      padding: 6px 8px;
-      border-radius: 8px;
-    }
-
-    .metric-label {
-      color: var(--muted);
-      font-size: 0.7rem;
-      display: block;
-    }
-
-    .metric-val {
+    .buy-server-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: #dbeafe;
       font-weight: 600;
-      font-size: 0.84rem;
     }
 
-    .profit-text { color: var(--green); }
+    .buy-server-name {
+      color: #ffffff;
+      font-weight: 800;
+    }
 
-    .detail-stats {
+    .price-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .stack-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .stat-box {
+      background: rgba(13, 27, 60, 0.76);
+      border: 1px solid rgba(168, 187, 217, 0.16);
+      border-radius: 11px;
       padding: 10px 12px;
-      margin-bottom: 8px;
     }
 
-    .stack-head {
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-val.buy-color { color: var(--cyan); }
+    .stat-val.sell-color { color: var(--gold-bright); }
+
+    .stat-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .volume-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(13, 27, 60, 0.76);
+      border: 1px solid rgba(240, 199, 94, 0.24);
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+
+    .vol-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .vol-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .vol-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .vol-context {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Where to Buy — Best 5 Servers */
+    .where-item-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -4px 0 14px;
+      padding: 9px 13px;
+      background: rgba(13, 27, 60, 0.76);
+      border: 1px solid rgba(56, 232, 255, 0.3);
+      border-radius: 11px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .server-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .server-card {
+      background: var(--panel-inner);
+      border: 1.5px solid rgba(240, 199, 94, 0.28);
+      border-radius: 14px;
+      padding: 14px 15px;
+    }
+
+    .server-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      gap: 10px;
+      margin-bottom: 11px;
     }
 
-    .server-name {
+    .server-identity {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .server-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .dc-badge {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.82rem;
       font-weight: 700;
-      font-size: 0.94rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      background: rgba(240, 199, 94, 0.16);
+      border: 1px solid rgba(240, 199, 94, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .dc-tag {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-left: 6px;
-    }
-
-    .stack-grid {
+    .server-metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      font-size: 0.78rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .stack-time {
-      margin-top: 6px;
-      font-size: 0.73rem;
+    .detail-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .ext-link {
-      display: inline-block;
-      margin-top: 6px;
-      color: var(--accent);
+      color: var(--cyan);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .icon-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1b3a7a, #0d1d45);
+      border: 1px solid var(--gold);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .hidden { display: none; }
@@ -365,58 +696,112 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Seraph Flip Scanner</h1>
-      <p class="subtitle">Cross-server FFXIV arbitrage powered by live Universalis v2 data</p>
+    <!-- Title Header with FFXIV Job-Style Crest -->
+    <header class="brand-header">
+      <div class="job-crest" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2L32 18L18 34L4 18L18 2Z" stroke="#ffe699" stroke-width="1.6" stroke-opacity="0.55"/>
+          <path d="M18 5L23.5 18L18 31L12.5 18L18 5Z" fill="url(#aetherGrad)" stroke="#fff7d6" stroke-width="1.2"/>
+          <path d="M18 5V31M12.5 18H23.5" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1"/>
+          <path d="M7 13L11.5 18L7 23M29 13L24.5 18L29 23" stroke="#f0c75e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="aetherGrad" x1="18" y1="5" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#99f6ff"/>
+              <stop offset="0.55" stop-color="#38e8ff"/>
+              <stop offset="1" stop-color="#1d6fd8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="brand-title">Seraph Tycoon</h1>
     </header>
 
-    <div class="card">
-      <details class="settings">
-        <summary>Scan Filters &amp; Settings</summary>
-        <div class="grid">
-          <div class="field">
-            <label for="scanMode">Scan Scope</label>
-            <select id="scanMode">
-              <option value="full" selected>Full Market (~15k items, ~35s)</option>
-              <option value="fast">Fast Active (Seraph + Dynamis, ~10s)</option>
-            </select>
+    <!-- Controls Panel -->
+    <section class="panel">
+      <!-- Mode Toggle -->
+      <div class="mode-switch" id="appModeToggle" role="tablist" aria-label="Scanner Mode">
+        <button type="button" class="mode-btn active" data-mode="high-demand" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17L6 7L12 11L18 7L20 17H4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M4 20H20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span>High Demand Mode</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="crystal" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L18 12L12 22L6 12L12 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M12 2V22" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+          </svg>
+          <span>Crystal Mode</span>
+        </button>
+      </div>
+
+      <details class="filters" id="filtersDrawer">
+        <summary>
+          <span class="summary-left">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L15 7L21 8L17 13L18 19L12 16L6 19L7 13L3 8L9 7L12 2Z" stroke="#ffe699" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.8" fill="#38e8ff"/>
+              </svg>
+            </span>
+            Filters
+          </span>
+          <span class="summary-toggle"></span>
+        </summary>
+
+        <div class="filter-body">
+          <div class="field span-2">
+            <label>Buy From</label>
+            <div class="segmented" id="buyScopeToggle">
+              <button type="button" class="seg-btn active" data-scope="North-America">North-America</button>
+              <button type="button" class="seg-btn" data-scope="Dynamis">Dynamis Only</button>
+            </div>
           </div>
+
           <div class="field">
-            <label for="buyScope">Buy From</label>
-            <select id="buyScope">
-              <option value="North-America" selected>North-America (DC Travel)</option>
-              <option value="Dynamis">Dynamis (World Visit Only)</option>
-            </select>
+            <label for="minProfit">
+              Min Daily Profit
+              <span class="val-badge" id="minProfitVal">200k gil</span>
+            </label>
+            <input id="minProfit" type="range" min="50000" max="1000000" step="25000" value="200000" />
           </div>
+
           <div class="field">
-            <label for="minProfit">Min Daily Net Profit (Gil)</label>
-            <input id="minProfit" type="number" value="200000" step="25000" min="0" />
+            <label for="marketShare">
+              Est. Market Share
+              <span class="val-badge" id="marketShareVal">40%</span>
+            </label>
+            <input id="marketShare" type="range" min="10" max="75" step="1" value="40" />
           </div>
+
           <div class="field">
-            <label for="sellTax">Seraph Retainer Sell Tax</label>
-            <select id="sellTax">
-              <option value="0.05" selected>5% (Standard Retainer)</option>
-              <option value="0.03">3% (Reduced-Tax City)</option>
-            </select>
+            <label for="minRoi">
+              Min Net ROI
+              <span class="val-badge" id="minRoiVal">15%</span>
+            </label>
+            <input id="minRoi" type="range" min="5" max="100" step="5" value="15" />
           </div>
+
           <div class="field">
-            <label for="marketShare">Est. Market Share <span class="val" id="marketShareVal">28%</span></label>
-            <input id="marketShare" type="range" min="10" max="75" step="1" value="28" />
-          </div>
-          <div class="field">
-            <label for="minRoi">Min Net ROI <span class="val" id="minRoiVal">20%</span></label>
-            <input id="minRoi" type="range" min="5" max="100" step="5" value="20" />
-          </div>
-          <div class="field">
-            <label for="minSales">Min Seraph 48h Sales <span class="val" id="minSalesVal">4</span></label>
-            <input id="minSales" type="range" min="2" max="30" step="1" value="4" />
+            <label for="minSales">
+              Min Seraph 24h Sales
+              <span class="val-badge" id="minSalesVal">10</span>
+            </label>
+            <input id="minSales" type="range" min="2" max="40" step="1" value="10" />
           </div>
         </div>
       </details>
 
-      <div style="margin-top: 14px;">
-        <button id="scanBtn" class="btn-primary">Scan Best 5 Flips for Seraph</button>
-      </div>
+      <!-- Active Filter Summary -->
+      <div class="filter-pills" id="filterPills"></div>
+
+      <button id="scanBtn" class="btn-run">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L15.8 9.2L22 12L15.8 14.8L12 22L8.2 14.8L2 12L8.2 9.2L12 2Z" fill="#091229"/>
+        </svg>
+        Run Seraph Tycoon
+      </button>
 
       <div id="progressWrap" class="progress-wrap">
         <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
@@ -424,73 +809,117 @@
       </div>
 
       <div id="errorBox" class="error-box"></div>
-    </div>
+    </section>
 
-    <div id="summaryCard" class="card hidden">
-      <div class="section-title">
-        <span>Top 5 Flips for Seraph</span>
+    <!-- Top 3 Results -->
+    <section id="summaryCard" class="panel hidden">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="icon-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M4 17L6 7L12 11L18 7L20 17H4Z" stroke="#ffe699" stroke-width="1.8" stroke-linejoin="round" fill="rgba(240,199,94,0.22)"/>
+              <path d="M4 20H20" stroke="#38e8ff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span id="resultsHeading">Top 3 Flips for Seraph</span>
+        </h2>
         <span id="scanTimestamp" class="section-meta"></span>
       </div>
-      <p id="fallbackNote" class="fallback-note hidden"></p>
-      <div class="field">
-        <label for="top5Select">Select Item for Shopping List</label>
-        <select id="top5Select"></select>
-      </div>
-      <div id="top5Cards" class="top5-list"></div>
-    </div>
 
-    <div id="detailCard" class="card hidden">
+      <p id="fallbackNote" class="fallback-note hidden"></p>
+      <div id="top3Cards" class="flip-list"></div>
+    </section>
+
+    <!-- Where to Buy: Best 5 Servers -->
+    <section id="detailCard" class="panel hidden">
       <div id="detailContent"></div>
-    </div>
+    </section>
   </div>
 
   <script>
     const BENCHMARK_WORLD = "Seraph";
-    const BENCHMARK_DC = "Dynamis";
+    const NA_DCS = ["Aether", "Crystal", "Primal", "Dynamis"];
+    const TOP_N = 3;
+    const WHERE_TO_BUY_SERVERS = 5;
+
+    const CRYSTAL_ITEMS = [
+      { id: 8, name: "Fire Crystal", color: "#ff6b4a" },
+      { id: 9, name: "Ice Crystal", color: "#7dd3fc" },
+      { id: 10, name: "Wind Crystal", color: "#4ade80" },
+      { id: 11, name: "Earth Crystal", color: "#facc15" },
+      { id: 12, name: "Lightning Crystal", color: "#c084fc" },
+      { id: 13, name: "Water Crystal", color: "#38bdf8" },
+    ];
+    const CRYSTAL_MAP = Object.fromEntries(CRYSTAL_ITEMS.map((c) => [c.id, c]));
+
     const DAY = 86400;
+    const HALF_DAY = 43200;
+    const BUY_TAX = 0.05;
+    const SELL_TAX = 0.05; // Standardized 5% retainer tax
     const W_SPEND = 0.40;
     const W_SALES = 0.30;
     const W_FREQ = 0.30;
-    const MAX_OUTLIER_MULT = 3.0;
-    const BOARD_CRASH_FLOOR = 0.85;
-    const STAGE1_TOP_CANDIDATES = 75;
 
+    // 24h Trend & Safety Guardrails
+    const MAX_OUTLIER_MULT = 3.0;
+    const BOARD_CRASH_FLOOR = 0.85;       // Skip if live Seraph floor crashed >15% below 24h VWAP
+    const SERAPH_MAX_24H_DROP = -15.0;    // Skip if Seraph's own 24h price fell >15%
+    const BUY_FALLING_THRESHOLD = -2.0;   // <= -2% over 24h counts as Falling
+    const BUY_STABLE_MAX_RISE = 3.0;      // -2% to +3% with low CV counts as Stable
+    const BUY_STABLE_MAX_CV = 0.16;
+    const STALE_LISTING_SEC = 6 * 3600;   // Ghost-listing guard: >6h old & >20% below recent 12h sales
+
+    const STAGE1_TOP_CANDIDATES = 48;
+    const STAGE1_CACHE_MS = 3 * 60 * 1000;
+    const META_CACHE_MS = 24 * 60 * 60 * 1000;
+
+    let selectedAppMode = "high-demand"; // "high-demand" | "crystal"
+    let selectedBuyScope = "North-America";
     let worldById = {};
+    let worldByName = {};
     let seraphId = null;
+    let marketableIdsCache = null;
     let itemNameCache = {};
-    let teamcraftNamesLoaded = false;
-    let currentTop5 = {};
+    let teamcraftLoaded = false;
+    let cachedAggregated = null;
+    let cachedAggregatedAt = 0;
+    let currentTop3 = {};
 
     const els = {
-      scanMode: document.getElementById("scanMode"),
-      buyScope: document.getElementById("buyScope"),
+      appModeToggle: document.getElementById("appModeToggle"),
+      buyScopeToggle: document.getElementById("buyScopeToggle"),
       minProfit: document.getElementById("minProfit"),
-      sellTax: document.getElementById("sellTax"),
+      minProfitVal: document.getElementById("minProfitVal"),
       marketShare: document.getElementById("marketShare"),
       marketShareVal: document.getElementById("marketShareVal"),
       minRoi: document.getElementById("minRoi"),
       minRoiVal: document.getElementById("minRoiVal"),
       minSales: document.getElementById("minSales"),
       minSalesVal: document.getElementById("minSalesVal"),
+      filterPills: document.getElementById("filterPills"),
       scanBtn: document.getElementById("scanBtn"),
       progressWrap: document.getElementById("progressWrap"),
       progressFill: document.getElementById("progressFill"),
       statusText: document.getElementById("statusText"),
       errorBox: document.getElementById("errorBox"),
       summaryCard: document.getElementById("summaryCard"),
+      resultsHeading: document.getElementById("resultsHeading"),
       scanTimestamp: document.getElementById("scanTimestamp"),
       fallbackNote: document.getElementById("fallbackNote"),
-      top5Select: document.getElementById("top5Select"),
-      top5Cards: document.getElementById("top5Cards"),
+      top3Cards: document.getElementById("top3Cards"),
       detailCard: document.getElementById("detailCard"),
       detailContent: document.getElementById("detailContent"),
     };
 
-    els.marketShare.addEventListener("input", () => els.marketShareVal.textContent = `${els.marketShare.value}%`);
-    els.minRoi.addEventListener("input", () => els.minRoiVal.textContent = `${els.minRoi.value}%`);
-    els.minSales.addEventListener("input", () => els.minSalesVal.textContent = els.minSales.value);
-    els.top5Select.addEventListener("change", () => renderShoppingList(els.top5Select.value));
-    els.scanBtn.addEventListener("click", runArbitrageScan);
+    const HQ_ICON_SVG = `<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1L10 6L15 8L10 10L8 15L6 10L1 8L6 6L8 1Z"/></svg>`;
+    const AETHER_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L17 12L12 22L7 12L12 2Z" fill="#38e8ff" stroke="#e0faff" stroke-width="1.4"/></svg>`;
+    const WHERE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#ffe699" stroke-width="1.7"/><path d="M15.8 8.2L13.5 13.5L8.2 15.8L10.5 10.5L15.8 8.2Z" fill="#38e8ff" stroke="#e0faff" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+
+    function crystalGlyph(itemId) {
+      const c = CRYSTAL_MAP[itemId];
+      if (!c) return "";
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2L18 12L12 22L6 12L12 2Z" fill="${c.color}" fill-opacity="0.32" stroke="${c.color}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5L14.8 12L12 19L9.2 12L12 5Z" fill="${c.color}"/></svg>`;
+    }
 
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -502,25 +931,27 @@
         .replace(/"/g, "&quot;");
     }
 
-    function fmtGil(val, signed = false) {
-      const prefix = signed && val > 0 ? "+" : "";
-      const abs = Math.abs(val);
-      if (abs >= 1_000_000) return `${prefix}${(val / 1_000_000).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M gil`;
-      if (abs >= 1_000) return `${prefix}${Math.round(val).toLocaleString()} gil`;
-      return `${prefix}${val.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} gil`;
+    function fmtSliderGil(v) {
+      const n = Number(v);
+      if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2).replace(/\.00$/, "")}M gil`;
+      return `${Math.round(n / 1000)}k gil`;
     }
 
-    function fmtRelativeTime(unixSec) {
-      if (!unixSec) return "Unknown";
-      const diffMin = Math.max(0, Math.round((Date.now() / 1000 - unixSec) / 60));
-      let rel = `${diffMin}m ago`;
-      if (diffMin >= 60) {
-        const hrs = Math.floor(diffMin / 60);
-        const mins = diffMin % 60;
-        rel = mins > 0 ? `${hrs}h ${mins}m ago` : `${hrs}h ago`;
+    function fmtPrice(val) {
+      if (val == null) return "Out of Stock";
+      const abs = Math.abs(val);
+      if (abs >= 1_000_000) {
+        return `${(val / 1_000_000).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M gil`;
       }
-      const utc = new Date(unixSec * 1000).toISOString().slice(11, 16) + " UTC";
-      return `${rel} (${utc})`;
+      if (abs < 200 && !Number.isInteger(val)) {
+        return `${val.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} gil`;
+      }
+      return `${Math.round(val).toLocaleString()} gil`;
+    }
+
+    function fmtPctSigned(pct) {
+      const sign = pct > 0 ? "+" : "";
+      return `${sign}${pct.toFixed(1)}%`;
     }
 
     function median(arr) {
@@ -529,6 +960,61 @@
       const mid = Math.floor(s.length / 2);
       return s.length % 2 !== 0 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
     }
+
+    function vwap(entries) {
+      let q = 0, g = 0;
+      for (const e of entries) {
+        q += e.quantity;
+        g += e.pricePerUnit * e.quantity;
+      }
+      return q > 0 ? g / q : null;
+    }
+
+    function updateFilterUI() {
+      els.minProfitVal.textContent = fmtSliderGil(els.minProfit.value);
+      els.marketShareVal.textContent = `${els.marketShare.value}%`;
+      els.minRoiVal.textContent = `${els.minRoi.value}%`;
+      els.minSalesVal.textContent = els.minSales.value;
+
+      const modeLabel = selectedAppMode === "crystal" ? "Elemental Crystals" : "All Market Items";
+      const scopeLabel = selectedBuyScope === "North-America" ? "NA Travel" : "Dynamis Only";
+      els.filterPills.innerHTML = `
+        <span class="pill"><strong>${modeLabel}</strong></span>
+        <span class="pill"><strong>${scopeLabel}</strong></span>
+        <span class="pill">Profit <strong>≥ ${fmtSliderGil(els.minProfit.value)}</strong></span>
+        <span class="pill">Share <strong>${els.marketShare.value}%</strong></span>
+        <span class="pill">ROI <strong>≥ ${els.minRoi.value}%</strong></span>
+        <span class="pill">24h Sales <strong>≥ ${els.minSales.value}</strong></span>
+      `;
+    }
+
+    els.appModeToggle.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedAppMode = btn.getAttribute("data-mode");
+        els.appModeToggle.querySelectorAll(".mode-btn").forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        updateFilterUI();
+      });
+    });
+
+    els.buyScopeToggle.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedBuyScope = btn.getAttribute("data-scope");
+        els.buyScopeToggle.querySelectorAll(".seg-btn").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        updateFilterUI();
+      });
+    });
+
+    [els.minProfit, els.marketShare, els.minRoi, els.minSales].forEach((el) =>
+      el.addEventListener("input", updateFilterUI)
+    );
+    els.scanBtn.addEventListener("click", runTycoonScan);
+    updateFilterUI();
 
     function setProgress(pct, msg) {
       els.progressWrap.classList.add("active");
@@ -546,19 +1032,40 @@
       els.errorBox.textContent = "";
     }
 
+    function readLocalCache(key, maxAgeMs) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts > maxAgeMs) return null;
+        return parsed.data;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeLocalCache(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      } catch {}
+    }
+
+    itemNameCache = readLocalCache("st_item_names_v1", 7 * META_CACHE_MS) || {};
+    for (const c of CRYSTAL_ITEMS) itemNameCache[c.id] = c.name;
+
     async function fetchJsonWithRetry(url, retries = 2) {
       for (let attempt = 0; attempt <= retries; attempt++) {
         try {
           const res = await fetch(url);
           if (res.ok) return await res.json();
-          if (res.status === 429) {
-            await sleep(900 + attempt * 700);
+          if (res.status === 429 || res.status >= 500) {
+            await sleep(650 + attempt * 750 + Math.random() * 250);
             continue;
           }
           if (attempt === retries) return null;
-        } catch (err) {
+        } catch {
           if (attempt === retries) return null;
-          await sleep(400);
+          await sleep(350);
         }
       }
       return null;
@@ -566,6 +1073,14 @@
 
     async function loadWorldMetadata() {
       if (seraphId) return;
+      const cached = readLocalCache("st_worlds_v2", META_CACHE_MS);
+      if (cached && cached.seraphId && cached.worldById && cached.worldByName) {
+        worldById = cached.worldById;
+        worldByName = cached.worldByName;
+        seraphId = cached.seraphId;
+        return;
+      }
+
       const [dcs, worlds] = await Promise.all([
         fetchJsonWithRetry("https://universalis.app/api/v2/data-centers"),
         fetchJsonWithRetry("https://universalis.app/api/v2/worlds"),
@@ -576,11 +1091,13 @@
       for (const w of worlds) idToName[w.id] = w.name;
 
       worldById = {};
+      worldByName = {};
       for (const dc of dcs) {
         for (const wid of dc.worlds || []) {
           if (idToName[wid]) {
             const meta = { id: wid, name: idToName[wid], dc: dc.name, region: dc.region };
             worldById[wid] = meta;
+            worldByName[meta.name.toLowerCase()] = meta;
             if (meta.name.toLowerCase() === BENCHMARK_WORLD.toLowerCase()) {
               seraphId = wid;
             }
@@ -588,13 +1105,31 @@
         }
       }
       if (!seraphId) throw new Error("Could not locate Seraph world ID.");
+      writeLocalCache("st_worlds_v2", { worldById, worldByName, seraphId });
     }
+
+    async function loadMarketableIds() {
+      if (marketableIdsCache) return marketableIdsCache;
+      const cached = readLocalCache("st_marketable_v1", META_CACHE_MS);
+      if (Array.isArray(cached) && cached.length > 5000) {
+        marketableIdsCache = cached;
+        return cached;
+      }
+      const ids = await fetchJsonWithRetry("https://universalis.app/api/v2/marketable");
+      if (!ids || !ids.length) throw new Error("Failed to fetch marketable item list.");
+      marketableIdsCache = ids;
+      writeLocalCache("st_marketable_v1", ids);
+      return ids;
+    }
+
+    // Warm static caches on page load
+    loadWorldMetadata().catch(() => {});
+    loadMarketableIds().catch(() => {});
 
     async function resolveItemNames(itemIds) {
       const missing = [...new Set(itemIds)].filter((id) => !itemNameCache[id]);
       if (!missing.length) return;
 
-      // Fast lightweight lookup via XIVAPI v2 (~1KB total for 5 items)
       await Promise.all(
         missing.map(async (id) => {
           const data = await fetchJsonWithRetry(
@@ -606,40 +1141,20 @@
         })
       );
 
-      // Fallback to Teamcraft JSON only if any names failed XIVAPI
       const stillMissing = missing.filter((id) => !itemNameCache[id]);
-      if (stillMissing.length && !teamcraftNamesLoaded) {
+      if (stillMissing.length && !teamcraftLoaded) {
         const raw = await fetchJsonWithRetry(
           "https://raw.githubusercontent.com/ffxiv-teamcraft/ffxiv-teamcraft/master/libs/data/src/lib/json/items.json",
           0
         );
         if (raw) {
-          teamcraftNamesLoaded = true;
+          teamcraftLoaded = true;
           for (const id of stillMissing) {
             if (raw[id]?.en) itemNameCache[id] = raw[id].en;
           }
         }
       }
-    }
-
-    async function fetchCandidateIds(mode) {
-      if (mode === "full") {
-        const ids = await fetchJsonWithRetry("https://universalis.app/api/v2/marketable");
-        if (!ids) throw new Error("Failed to fetch marketable item list.");
-        return ids;
-      }
-
-      const [seraphRecent, dcRecent] = await Promise.all([
-        fetchJsonWithRetry(`https://universalis.app/api/v2/extra/stats/most-recently-updated?world=${BENCHMARK_WORLD}&entries=200`),
-        fetchJsonWithRetry(`https://universalis.app/api/v2/extra/stats/most-recently-updated?dcName=${BENCHMARK_DC}&entries=200`),
-      ]);
-      const idSet = new Set();
-      for (const src of [seraphRecent, dcRecent]) {
-        for (const it of src?.items || []) {
-          if (it.itemID) idSet.add(Number(it.itemID));
-        }
-      }
-      return [...idSet];
+      writeLocalCache("st_item_names_v1", itemNameCache);
     }
 
     async function runPool(items, concurrency, workerFn) {
@@ -653,13 +1168,13 @@
       await Promise.all(runners);
     }
 
-    async function fetchBatchMap(urlTemplate, ids, batchSize, queryStr) {
+    async function fetchBatchMap(urlTemplate, ids, batchSize, queryStr, concurrency = 2) {
       const batches = [];
       for (let i = 0; i < ids.length; i += batchSize) {
         batches.push(ids.slice(i, i + batchSize));
       }
       const out = {};
-      await runPool(batches, 3, async (batch) => {
+      await runPool(batches, concurrency, async (batch) => {
         const url = `${urlTemplate.replace("{ids}", batch.join(","))}${queryStr}`;
         const data = await fetchJsonWithRetry(url, 2);
         if (data) {
@@ -669,187 +1184,391 @@
             out[Number(data.itemID)] = data;
           }
         }
-        await sleep(90);
       });
       return out;
     }
 
-    function computeSeraph2dMetrics(entries, hqFlag, nowTs, minSales48h) {
+    async function fetchMergedAcrossScopes(scopes, pathPrefix, ids, queryStr, mergeField) {
+      const merged = {};
+      for (const id of ids) merged[id] = { [mergeField]: [] };
+
+      const idStr = ids.join(",");
+      await Promise.all(
+        scopes.map(async (scope) => {
+          const url = `https://universalis.app/api/v2/${pathPrefix}${scope}/${idStr}${queryStr}`;
+          const data = await fetchJsonWithRetry(url, 2);
+          if (!data) return;
+
+          const itemsObj = data.items && typeof data.items === "object"
+            ? data.items
+            : data.itemID
+              ? { [data.itemID]: data }
+              : {};
+
+          for (const [k, v] of Object.entries(itemsObj)) {
+            const numId = Number(k);
+            if (!merged[numId]) merged[numId] = { [mergeField]: [] };
+            const arr = v?.[mergeField];
+            if (Array.isArray(arr) && arr.length) {
+              merged[numId][mergeField].push(...arr);
+            }
+          }
+        })
+      );
+      return merged;
+    }
+
+    async function getStage1Snapshot() {
+      if (cachedAggregated && Date.now() - cachedAggregatedAt < STAGE1_CACHE_MS) {
+        return { rows: cachedAggregated, fromCache: true, totalScanned: marketableIdsCache?.length || 15000 };
+      }
+
+      const allIds = await loadMarketableIds();
+      const chunks = [];
+      for (let i = 0; i < allIds.length; i += 100) chunks.push(allIds.slice(i, i + 100));
+
+      const compact = [];
+      let completed = 0;
+
+      await runPool(chunks, 6, async (chunk) => {
+        const url = `https://universalis.app/api/v2/aggregated/${BENCHMARK_WORLD}/${chunk.join(",")}`;
+        const data = await fetchJsonWithRetry(url, 2);
+        for (const res of data?.results || []) {
+          const iid = Number(res.itemId);
+          if (!iid) continue;
+          for (const [hqFlag, key] of [[false, "nq"], [true, "hq"]]) {
+            const side = res[key];
+            if (!side) continue;
+            const sAvg = side.averageSalePrice?.world?.price;
+            const sVel = side.dailySaleVelocity?.world?.quantity;
+            if (!sAvg || !sVel || sVel < 0.5) continue;
+            compact.push({
+              iid,
+              hqFlag,
+              sAvg,
+              sVel,
+              regMin: side.minListing?.region?.price || 0,
+              dcMin: side.minListing?.dc?.price || 0,
+            });
+          }
+        }
+        completed++;
+        const pct = 8 + Math.round((completed / Math.max(1, chunks.length)) * 62);
+        setProgress(pct, `Scanning Eorzean market (${completed}/${chunks.length} batches)...`);
+      });
+
+      cachedAggregated = compact;
+      cachedAggregatedAt = Date.now();
+      return { rows: compact, fromCache: false, totalScanned: allIds.length };
+    }
+
+    function analyze24hTrend(rawEntries, nowTs) {
+      if (!rawEntries || rawEntries.length < 2) return null;
+
+      const med = median(rawEntries.map((e) => e.pricePerUnit));
+      const clean = rawEntries
+        .filter((e) => e.pricePerUnit >= med / MAX_OUTLIER_MULT && e.pricePerUnit <= med * MAX_OUTLIER_MULT)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (clean.length < 2) return null;
+
+      const vwap24h = vwap(clean);
+      let early = clean.filter((e) => e.timestamp < nowTs - HALF_DAY);
+      let recent = clean.filter((e) => e.timestamp >= nowTs - HALF_DAY);
+
+      if ((!early.length || !recent.length) && clean.length >= 4) {
+        const mid = Math.floor(clean.length / 2);
+        early = clean.slice(0, mid);
+        recent = clean.slice(mid);
+      }
+
+      const earlyVwap = early.length ? vwap(early) : vwap24h;
+      const recentVwap = recent.length ? vwap(recent) : vwap24h;
+      const trendPct = earlyVwap > 0 ? ((recentVwap - earlyVwap) / earlyVwap) * 100 : 0;
+
+      const prices = clean.map((e) => e.pricePerUnit);
+      const meanP = prices.reduce((a, b) => a + b, 0) / prices.length;
+      const varP = prices.reduce((a, p) => a + (p - meanP) ** 2, 0) / prices.length;
+      const priceCv = meanP > 0 ? Math.sqrt(varP) / meanP : 1;
+
+      let trendType = "rising";
+      if (trendPct <= BUY_FALLING_THRESHOLD) {
+        trendType = "falling";
+      } else if (trendPct <= BUY_STABLE_MAX_RISE && priceCv <= BUY_STABLE_MAX_CV) {
+        trendType = "stable";
+      }
+
+      return {
+        clean,
+        sales24h: clean.length,
+        units24h: clean.reduce((sum, e) => sum + e.quantity, 0),
+        vwap24h,
+        earlyVwap,
+        recentVwap,
+        trendPct,
+        priceCv,
+        trendType,
+      };
+    }
+
+    function computeSeraph24hMetrics(entries, hqFlag, nowTs, minSales24h) {
       const raw = (entries || []).filter(
         (e) =>
           Boolean(e.hq) === hqFlag &&
-          e.timestamp >= nowTs - 2 * DAY &&
+          e.timestamp >= nowTs - DAY &&
           e.timestamp <= nowTs &&
           e.pricePerUnit > 0 &&
           e.quantity > 0
       );
-      if (raw.length < minSales48h) return null;
+      if (raw.length < minSales24h) return null;
 
-      const med = median(raw.map((e) => e.pricePerUnit));
-      const clean = raw.filter(
-        (e) => e.pricePerUnit >= med / MAX_OUTLIER_MULT && e.pricePerUnit <= med * MAX_OUTLIER_MULT
-      );
-      if (clean.length < minSales48h) return null;
+      const t = analyze24hTrend(raw, nowTs);
+      if (!t || t.sales24h < minSales24h) return null;
 
-      let totalQty = 0;
-      let totalGil = 0;
-      for (const e of clean) {
-        totalQty += e.quantity;
-        totalGil += e.pricePerUnit * e.quantity;
-      }
-      const vwap2d = totalGil / totalQty;
-      const dailySpend = totalGil / 2;
-      const dailySales = clean.length / 2;
-      const dailyUnits = totalQty / 2;
+      if (t.trendPct < SERAPH_MAX_24H_DROP) return null;
 
-      const buckets = new Array(48).fill(0);
-      const startTs = nowTs - 2 * DAY;
-      for (const e of clean) {
-        const idx = Math.min(47, Math.max(0, Math.floor((e.timestamp - startTs) / 3600)));
+      const totalGil = t.clean.reduce((sum, e) => sum + e.pricePerUnit * e.quantity, 0);
+
+      const buckets = new Array(24).fill(0);
+      const startTs = nowTs - DAY;
+      for (const e of t.clean) {
+        const idx = Math.min(23, Math.max(0, Math.floor((e.timestamp - startTs) / 3600)));
         buckets[idx]++;
       }
-      const meanH = clean.length / 48;
-      let varH = 0;
-      for (const b of buckets) varH += (b - meanH) ** 2;
-      varH /= 48;
+      const meanH = t.sales24h / 24;
+      const varH = buckets.reduce((a, b) => a + (b - meanH) ** 2, 0) / 24;
       const cvH = meanH > 0 ? Math.sqrt(varH) / meanH : 0;
       const effFreq = meanH / (1 + cvH);
-      const demandScore = (dailySpend ** W_SPEND) * (dailySales ** W_SALES) * (effFreq ** W_FREQ);
 
-      const d1 = clean.filter((e) => e.timestamp < nowTs - DAY);
-      const d2 = clean.filter((e) => e.timestamp >= nowTs - DAY);
-      const vwapOf = (grp) => {
-        let q = 0, g = 0;
-        for (const x of grp) { q += x.quantity; g += x.pricePerUnit * x.quantity; }
-        return q ? g / q : null;
-      };
-      const p1 = vwapOf(d1);
-      const p2 = vwapOf(d2);
-      let trend2d = "N/A";
-      if (p1 && p2) trend2d = `${fmtGil(p1)} → ${fmtGil(p2)} (${fmtGil(p2 - p1, true)})`;
-      else if (p2) trend2d = `N/A → ${fmtGil(p2)}`;
-      else if (p1) trend2d = `${fmtGil(p1)} → N/A`;
+      const demandScore = (totalGil ** W_SPEND) * (t.sales24h ** W_SALES) * (effFreq ** W_FREQ);
 
-      return {
-        vwap2d,
-        sales48h: clean.length,
-        dailyUnits,
-        effFreq,
-        demandScore,
-        trend2d,
-      };
+      return { ...t, totalGil24h: totalGil, effFreq, demandScore };
     }
 
-    function evaluateCandidate(itemId, hqFlag, seraphHist, buyBoard, seraphBoard, nowTs, cfg) {
-      const m = computeSeraph2dMetrics(seraphHist?.entries, hqFlag, nowTs, cfg.minSales48h);
-      if (!m) return null;
+    function resolveWorldId(entry) {
+      if (entry.worldID && worldById[entry.worldID]) return Number(entry.worldID);
+      if (entry.worldName) {
+        const meta = worldByName[String(entry.worldName).toLowerCase()];
+        if (meta) return meta.id;
+      }
+      return null;
+    }
+
+    function evaluateCandidate(
+      itemId,
+      hqFlag,
+      seraphHist,
+      buyHist,
+      buyBoard,
+      seraphBoard,
+      nowTs,
+      cfg,
+      overrides = {}
+    ) {
+      const minSales24h = overrides.minSales24h ?? cfg.minSales24h;
+      const minRoiPct = overrides.minRoiPct ?? cfg.minRoiPct;
+
+      const s = computeSeraph24hMetrics(seraphHist?.entries, hqFlag, nowTs, minSales24h);
+      if (!s) return null;
 
       const seraphListings = (seraphBoard?.listings || [])
         .filter((l) => Boolean(l.hq) === hqFlag && l.pricePerUnit > 0)
         .sort((a, b) => a.pricePerUnit - b.pricePerUnit);
 
-      let seraphCurrMin = null;
-      let estSellPrice = m.vwap2d;
+      let targetSalePrice = s.recentVwap;
 
       if (seraphListings.length) {
-        seraphCurrMin = seraphListings[0].pricePerUnit;
         const seraphFloor = median(seraphListings.slice(0, 3).map((l) => l.pricePerUnit));
-        if (seraphFloor < m.vwap2d * BOARD_CRASH_FLOOR) return null;
-        estSellPrice = Math.min(m.vwap2d, seraphFloor);
+        if (seraphFloor < s.vwap24h * BOARD_CRASH_FLOOR) return null;
+        targetSalePrice = Math.min(s.recentVwap, seraphFloor);
       }
 
-      const netSellUnit = estSellPrice * (1 - cfg.sellTax);
+      if (s.trendPct < -2.0) {
+        const dampener = Math.max(-0.05, s.trendPct / 200);
+        targetSalePrice = targetSalePrice * (1 + dampener);
+      }
 
-      const outsideListings = (buyBoard?.listings || [])
-        .filter(
-          (l) =>
-            Boolean(l.hq) === hqFlag &&
-            l.worldID !== seraphId &&
-            String(l.worldName || "").toLowerCase() !== BENCHMARK_WORLD.toLowerCase() &&
-            l.pricePerUnit > 0 &&
-            l.quantity > 0
-        )
-        .sort((a, b) => a.pricePerUnit - b.pricePerUnit);
+      const netSellUnit = targetSalePrice * (1 - SELL_TAX);
 
-      if (!outsideListings.length) return null;
+      // Market-share volume cap on Seraph (trimmed 25% if Seraph prices are cooling)
+      const coolingFactor = s.trendPct < -3.0 ? 0.75 : 1.0;
+      const safeTargetVol = Math.max(1, Math.round(s.units24h * cfg.marketShare * coolingFactor));
 
-      const targetDailyQty = m.dailyUnits < 1 ? 1 : Math.max(1, Math.floor(m.dailyUnits * cfg.marketShare));
-      const profitableStacks = [];
-      let creditedUnits = 0;
-      let totalBuyRaw = 0;
-      let totalBuyTaxed = 0;
-      let estDailyProfit = 0;
+      // Group outside 24h sales by world to classify Falling vs Stable servers
+      const histByWorld = {};
+      for (const e of buyHist?.entries || []) {
+        if (
+          Boolean(e.hq) !== hqFlag ||
+          e.timestamp < nowTs - DAY ||
+          e.timestamp > nowTs ||
+          e.pricePerUnit <= 0 ||
+          e.quantity <= 0
+        ) {
+          continue;
+        }
+        const wid = resolveWorldId(e);
+        if (!wid || wid === seraphId) continue;
+        if (!histByWorld[wid]) histByWorld[wid] = [];
+        histByWorld[wid].push(e);
+      }
 
-      for (const l of outsideListings) {
-        const rawP = l.pricePerUnit;
-        const taxedBuyUnit = rawP * (1 + cfg.buyTax);
-        const unitProfit = netSellUnit - taxedBuyUnit;
-        const unitRoi = taxedBuyUnit > 0 ? (unitProfit / taxedBuyUnit) * 100 : -100;
+      const serverTrends = {};
+      for (const [widStr, list] of Object.entries(histByWorld)) {
+        const trend = analyze24hTrend(list, nowTs);
+        if (trend && (trend.trendType === "falling" || trend.trendType === "stable")) {
+          serverTrends[Number(widStr)] = trend;
+        }
+      }
 
-        if (unitRoi < cfg.minRoiPct) break;
+      // Group live profitable listings by favorable-trend server
+      const listingsByWorld = {};
+      for (const l of buyBoard?.listings || []) {
+        if (Boolean(l.hq) !== hqFlag || l.pricePerUnit <= 0 || l.quantity <= 0) continue;
+        const wid = resolveWorldId(l);
+        if (!wid || wid === seraphId) continue;
 
-        const qty = Number(l.quantity);
-        const wMeta = worldById[l.worldID] || {};
-        profitableStacks.push({
-          world: l.worldName || wMeta.name || "Unknown",
-          dc: wMeta.dc || "Unknown",
-          price: rawP,
-          qty,
-          stackCostTaxed: taxedBuyUnit * qty,
-          unitProfit,
-          stackProfit: unitProfit * qty,
-          unitRoi,
-          lastReviewTime: l.lastReviewTime || 0,
-        });
+        const st = serverTrends[wid];
+        if (!st) continue; // Only allow Falling or Stable 24h buy servers
 
-        if (creditedUnits < targetDailyQty) {
-          const take = Math.min(qty, targetDailyQty - creditedUnits);
-          creditedUnits += take;
-          totalBuyRaw += rawP * take;
-          totalBuyTaxed += taxedBuyUnit * take;
-          estDailyProfit += unitProfit * take;
+        const ageSec = l.lastReviewTime ? Math.max(0, nowTs - l.lastReviewTime) : 0;
+        if (ageSec > STALE_LISTING_SEC && l.pricePerUnit < st.recentVwap * 0.80) {
+          continue;
         }
 
-        if (profitableStacks.length >= 15 && creditedUnits >= targetDailyQty) break;
+        const taxedBuyUnit = l.pricePerUnit * (1 + BUY_TAX);
+        const unitProfit = netSellUnit - taxedBuyUnit;
+        const unitRoi = taxedBuyUnit > 0 ? (unitProfit / taxedBuyUnit) * 100 : -100;
+        if (unitRoi < minRoiPct) continue;
+
+        if (!listingsByWorld[wid]) listingsByWorld[wid] = [];
+        listingsByWorld[wid].push({
+          price: l.pricePerUnit,
+          qty: Number(l.quantity),
+          taxedBuyUnit,
+          unitProfit,
+        });
       }
 
-      if (creditedUnits === 0) return null;
+      const fallingServers = [];
+      const stableServers = [];
 
-      const avgBuyRaw = totalBuyRaw / creditedUnits;
-      const rawDiscountPct = ((m.vwap2d - avgBuyRaw) / m.vwap2d) * 100;
-      const netRoiPct = (estDailyProfit / totalBuyTaxed) * 100;
+      for (const [widStr, stacks] of Object.entries(listingsByWorld)) {
+        const wid = Number(widStr);
+        stacks.sort((a, b) => a.price - b.price);
+
+        let filled = 0;
+        let rawCost = 0;
+        let taxedCost = 0;
+        let netProfit = 0;
+        let totalAvail = 0;
+
+        for (const st of stacks) {
+          totalAvail += st.qty;
+          if (filled < safeTargetVol) {
+            const take = Math.min(st.qty, safeTargetVol - filled);
+            filled += take;
+            rawCost += st.price * take;
+            taxedCost += st.taxedBuyUnit * take;
+            netProfit += st.unitProfit * take;
+          }
+        }
+
+        if (filled <= 0) continue;
+
+        const targetPurchasePrice = rawCost / filled;
+        const taxedAvgBuy = targetPurchasePrice * (1 + BUY_TAX);
+        const roiPct = taxedAvgBuy > 0 ? ((netSellUnit - taxedAvgBuy) / taxedAvgBuy) * 100 : 0;
+        if (roiPct < minRoiPct) continue;
+
+        const stMeta = serverTrends[wid];
+        const serverSummary = {
+          wid,
+          world: worldById[wid]?.name || "Unknown",
+          dc: worldById[wid]?.dc || "Unknown",
+          trendType: stMeta.trendType,
+          trendPct: stMeta.trendPct,
+          targetPurchasePrice,
+          targetQty: filled, // Max purchasable on this server within market-share cap
+          totalAvail,
+          roiPct,
+          netProfit,
+        };
+
+        if (stMeta.trendType === "falling") fallingServers.push(serverSummary);
+        else stableServers.push(serverSummary);
+      }
+
+      // Strictly prefer Falling servers; fall back to Stable only if none are Falling
+      const preferredPool = fallingServers.length ? fallingServers : stableServers;
+      if (!preferredPool.length) return null;
+
+      preferredPool.sort((a, b) => b.netProfit - a.netProfit);
+      const bestServer = preferredPool[0];
+
+      // Build Where to Buy: best 5 favorable servers ordered strictly by descending ROI %
+      const fallingByRoi = [...fallingServers].sort((a, b) => b.roiPct - a.roiPct);
+      const stableByRoi = [...stableServers].sort((a, b) => b.roiPct - a.roiPct);
+      const topServers = [
+        ...fallingByRoi.slice(0, WHERE_TO_BUY_SERVERS),
+        ...stableByRoi.slice(0, Math.max(0, WHERE_TO_BUY_SERVERS - fallingByRoi.length)),
+      ].sort((a, b) => b.roiPct - a.roiPct);
+
+      const totalFavorableAvail = [...fallingServers, ...stableServers].reduce(
+        (sum, sv) => sum + sv.totalAvail,
+        0
+      );
+      const targetVolume = Math.min(safeTargetVol, totalFavorableAvail);
+
+      const estDailyProfit = bestServer.netProfit;
+      const trendBoost = bestServer.trendType === "falling" ? 1.08 : 1.0;
       const oppScore =
+        trendBoost *
         (Math.max(1, estDailyProfit) ** 0.55) *
-        (Math.max(1, m.demandScore) ** 0.30) *
-        (Math.max(1, netRoiPct) ** 0.15);
+        (Math.max(1, s.demandScore) ** 0.30) *
+        (Math.max(1, bestServer.roiPct) ** 0.15);
 
       return {
         key: `${itemId}_${hqFlag ? 1 : 0}`,
         itemId,
         hq: hqFlag,
-        name: `Item #${itemId}`,
-        seraph2dAvg: m.vwap2d,
-        seraphCurrMin,
-        avgBuyRaw,
-        rawDiscountPct,
-        netRoiPct,
-        creditedUnits,
-        targetDailyQty,
-        capitalNeeded: totalBuyTaxed,
+        name: itemNameCache[itemId] || `Item #${itemId}`,
+        buyServer: bestServer.world,
+        buyDc: bestServer.dc,
+        buyTrendType: bestServer.trendType,
+        buyTrendPct: bestServer.trendPct,
+        targetPurchasePrice: bestServer.targetPurchasePrice,
+        targetSalePrice,
+        targetVolume,
+        safeTargetVol,
+        serverFillQty: bestServer.targetQty,
+        netRoiPct: bestServer.roiPct,
         estDailyProfit,
-        sales48h: m.sales48h,
-        dailyUnits: m.dailyUnits,
-        effFreq: m.effFreq,
-        trend2d: m.trend2d,
+        seraphUnits24h: s.units24h,
+        seraphTrendPct: s.trendPct,
         oppScore,
-        stacks: profitableStacks,
+        topServers,
       };
     }
 
-    function renderTop5(top5, buyScope, fallbackMsg) {
+    function renderTrendBadge(trendType, trendPct) {
+      if (trendType === "falling") {
+        return `<span class="trend-pill trend-falling">↓ Falling ${fmtPctSigned(trendPct)} (24h)</span>`;
+      }
+      return `<span class="trend-pill trend-stable">→ Stable ${fmtPctSigned(trendPct)} (24h)</span>`;
+    }
+
+    function renderSeraphTrendText(trendPct) {
+      const arrow = trendPct >= 2 ? "↑" : trendPct <= -2 ? "↓" : "→";
+      return `Seraph 24h ${arrow} ${fmtPctSigned(trendPct)}`;
+    }
+
+    function renderTop3(top3, buyScope, mode, fallbackMsg) {
       els.summaryCard.classList.remove("hidden");
-      const nowUtc = new Date().toISOString().slice(11, 16) + " UTC";
-      els.scanTimestamp.textContent = `${buyScope} → Seraph · ${nowUtc}`;
+      els.resultsHeading.textContent =
+        mode === "crystal" ? "Top 3 Crystal Flips for Seraph" : "Top 3 Flips for Seraph";
+
+      const nowLocal = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      els.scanTimestamp.textContent = `${buyScope === "North-America" ? "NA" : "Dynamis"} → Seraph · ${nowLocal}`;
 
       if (fallbackMsg) {
         els.fallbackNote.textContent = fallbackMsg;
@@ -858,274 +1577,394 @@
         els.fallbackNote.classList.add("hidden");
       }
 
-      els.top5Select.innerHTML = top5
-        .map(
-          (x, idx) =>
-            `<option value="${x.key}">#${idx + 1} ${escapeHtml(x.name)}${x.hq ? " [HQ]" : ""} — ${fmtGil(x.estDailyProfit)}/day (+${Math.round(x.netRoiPct)}% ROI)</option>`
-        )
-        .join("");
+      els.top3Cards.innerHTML = top3
+        .map((x, idx) => {
+          const volContext =
+            x.serverFillQty < x.safeTargetVol
+              ? `${x.serverFillQty.toLocaleString()} on ${escapeHtml(x.buyServer)} · ${x.seraphUnits24h.toLocaleString()} sold/24h on Seraph`
+              : `of ${x.seraphUnits24h.toLocaleString()} sold/24h on Seraph`;
 
-      els.top5Cards.innerHTML = top5
-        .map(
-          (x, idx) => `
+          return `
           <div class="flip-card" data-key="${x.key}">
             <div class="flip-top">
               <div class="flip-name">
-                #${idx + 1} ${escapeHtml(x.name)}${x.hq ? '<span class="badge badge-hq">HQ</span>' : ""}
+                <span class="rank-tag">#${idx + 1}</span>
+                ${crystalGlyph(x.itemId)}
+                <span>${escapeHtml(x.name)}</span>
+                ${x.hq ? `<span class="badge badge-hq">${HQ_ICON_SVG} HQ</span>` : ""}
               </div>
-              <span class="badge badge-green">+${x.netRoiPct.toFixed(0)}% ROI</span>
+              <span class="badge badge-roi">+${x.netRoiPct.toFixed(0)}% ROI</span>
             </div>
-            <div class="metrics-row">
-              <div class="metric-box">
-                <span class="metric-label">Est. Daily Net</span>
-                <span class="metric-val profit-text">${fmtGil(x.estDailyProfit)}</span>
+
+            <div class="server-strip">
+              <span class="buy-server-label">
+                ${AETHER_ICON_SVG}
+                Buy on <span class="buy-server-name">${escapeHtml(x.buyServer)}</span>
+              </span>
+              ${renderTrendBadge(x.buyTrendType, x.buyTrendPct)}
+            </div>
+
+            <div class="price-pair">
+              <div class="stat-box">
+                <span class="stat-label">Target Purchase Price</span>
+                <span class="stat-val buy-color">${fmtPrice(x.targetPurchasePrice)}</span>
+                <span class="stat-sub">on ${escapeHtml(x.buyServer)} (${escapeHtml(x.buyDc)})</span>
               </div>
-              <div class="metric-box">
-                <span class="metric-label">Buy → Seraph 2d</span>
-                <span class="metric-val">${fmtGil(x.avgBuyRaw)} → ${fmtGil(x.seraph2dAvg)}</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">48h Sales · Qty</span>
-                <span class="metric-val">${x.sales48h} · ${x.creditedUnits}u</span>
+              <div class="stat-box">
+                <span class="stat-label">Target Sale Price</span>
+                <span class="stat-val sell-color">${fmtPrice(x.targetSalePrice)}</span>
+                <span class="stat-sub">${renderSeraphTrendText(x.seraphTrendPct)}</span>
               </div>
             </div>
-          </div>`
-        )
+
+            <div class="volume-bar">
+              <div class="vol-left">
+                <span class="vol-label">Target Volume</span>
+                <span class="vol-num">${x.targetVolume.toLocaleString()} ${x.targetVolume === 1 ? "unit" : "units"}</span>
+              </div>
+              <span class="vol-context">${volContext}</span>
+            </div>
+          </div>`;
+        })
         .join("");
 
-      els.top5Cards.querySelectorAll(".flip-card").forEach((card) => {
+      els.top3Cards.querySelectorAll(".flip-card").forEach((card) => {
         card.addEventListener("click", () => {
           const key = card.getAttribute("data-key");
-          els.top5Select.value = key;
-          renderShoppingList(key);
+          renderWhereToBuy(key);
           els.detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
 
-      renderShoppingList(top5[0].key);
+      renderWhereToBuy(top3[0].key);
     }
 
-    function renderShoppingList(key) {
-      const item = currentTop5[key];
+    function renderWhereToBuy(key) {
+      const item = currentTop3[key];
       if (!item) return;
 
-      els.top5Cards.querySelectorAll(".flip-card").forEach((c) => {
+      els.top3Cards.querySelectorAll(".flip-card").forEach((c) => {
         c.classList.toggle("selected", c.getAttribute("data-key") === key);
       });
 
-      const seraphMinText = item.seraphCurrMin ? fmtGil(item.seraphCurrMin) : "Out of Stock!";
-      const stacksHtml = item.stacks
-        .slice(0, 12)
+      const serverCardsHtml = item.topServers
         .map(
-          (s) => `
-          <div class="stack-card">
-            <div class="stack-head">
-              <div>
-                <span class="server-name">${escapeHtml(s.world)}</span>
-                <span class="dc-tag">${escapeHtml(s.dc)}</span>
+          (sv) => `
+          <div class="server-card">
+            <div class="server-card-head">
+              <div class="server-identity">
+                ${AETHER_ICON_SVG}
+                <span class="server-title">${escapeHtml(sv.world)}</span>
+                <span class="dc-badge">${escapeHtml(sv.dc)}</span>
               </div>
-              <span class="badge badge-green">+${s.unitRoi.toFixed(0)}% ROI</span>
+              <span class="badge badge-roi">+${sv.roiPct.toFixed(1)}% ROI</span>
             </div>
-            <div class="stack-grid">
-              <div>
-                <span class="metric-label">Price × Qty</span>
-                <span class="metric-val">${fmtGil(s.price)} × ${s.qty.toLocaleString()}</span>
+
+            <div class="server-metrics">
+              <div class="stat-box">
+                <span class="stat-label">Target Purchase Price</span>
+                <span class="stat-val buy-color">${fmtPrice(sv.targetPurchasePrice)}</span>
               </div>
-              <div>
-                <span class="metric-label">Cost (+5% Tax)</span>
-                <span class="metric-val">${fmtGil(s.stackCostTaxed)}</span>
-              </div>
-              <div>
-                <span class="metric-label">Net Stack Profit</span>
-                <span class="metric-val profit-text">${fmtGil(s.stackProfit, true)}</span>
+              <div class="stat-box">
+                <span class="stat-label">Target Quantity</span>
+                <span class="stat-val">${sv.targetQty.toLocaleString()} ${sv.targetQty === 1 ? "unit" : "units"}</span>
               </div>
             </div>
-            <div class="stack-time">Verified: ${fmtRelativeTime(s.lastReviewTime)}</div>
           </div>`
         )
         .join("");
 
+      const countLabel =
+        item.topServers.length === 1
+          ? "1 qualifying server"
+          : `Best ${item.topServers.length} servers by ROI`;
+
       els.detailContent.innerHTML = `
-        <div class="section-title">
-          <span>Shopping List: ${escapeHtml(item.name)}${item.hq ? '<span class="badge badge-hq">HQ</span>' : ""}</span>
-          <span class="section-meta">ID ${item.itemId}</span>
+        <div class="section-head">
+          <h2 class="section-title">
+            <span class="icon-badge" aria-hidden="true">${WHERE_ICON_SVG}</span>
+            <span>Where to buy</span>
+          </h2>
+          <span class="section-meta">Seraph Target Sale: <strong>${fmtPrice(item.targetSalePrice)}</strong></span>
         </div>
-        <div class="detail-stats">
-          <div class="metric-box">
-            <span class="metric-label">Seraph 2d Avg · Current Min</span>
-            <span class="metric-val">${fmtGil(item.seraph2dAvg)} · ${seraphMinText}</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Est. Daily Profit · Capital</span>
-            <span class="metric-val profit-text">${fmtGil(item.estDailyProfit)}</span>
-            <span class="metric-label">Capital: ${fmtGil(item.capitalNeeded)}</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Seraph 2d Trend</span>
-            <span class="metric-val">${escapeHtml(item.trend2d)}</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Seraph Velocity · Target Buy</span>
-            <span class="metric-val">${item.sales48h} / 48h (${item.dailyUnits.toFixed(1)}u/d) · Buy ${item.creditedUnits}u</span>
-          </div>
+
+        <div class="where-item-bar">
+          ${crystalGlyph(item.itemId)}
+          <span>${escapeHtml(item.name)}</span>
+          ${item.hq ? `<span class="badge badge-hq">${HQ_ICON_SVG} HQ</span>` : ""}
         </div>
-        ${stacksHtml}
-        <a class="ext-link" href="https://universalis.app/market/${item.itemId}" target="_blank" rel="noopener">
-          Open on Universalis ↗
-        </a>
+
+        <div class="server-list">
+          ${serverCardsHtml}
+        </div>
+
+        <div class="detail-footer">
+          <span>${countLabel} · Includes 5% buy &amp; 5% sell tax</span>
+          <a class="ext-link" href="https://universalis.app/market/${item.itemId}" target="_blank" rel="noopener">
+            Universalis ↗
+          </a>
+        </div>
       `;
 
       els.detailCard.classList.remove("hidden");
     }
 
-    async function runArbitrageScan() {
+    async function runCrystalModeScan(buyScope, cfg, startedAt) {
+      const crystalIds = CRYSTAL_ITEMS.map((c) => c.id);
+      const scopes = buyScope === "North-America" ? NA_DCS : ["Dynamis"];
+      const nowTs = Math.floor(Date.now() / 1000);
+
+      setProgress(25, `Pulling 24h crystal histories & live listings across ${buyScope}...`);
+
+      const [seraphHistMap, buyHistMap, buyBoardMap, seraphBoardMap] = await Promise.all([
+        fetchBatchMap(
+          `https://universalis.app/api/v2/history/${BENCHMARK_WORLD}/{ids}`,
+          crystalIds,
+          6,
+          `?entriesWithin=${DAY}&entriesToReturn=2500`,
+          1
+        ),
+        fetchMergedAcrossScopes(
+          scopes,
+          "history/",
+          crystalIds,
+          `?entriesWithin=${DAY}&entriesToReturn=2500`,
+          "entries"
+        ),
+        fetchMergedAcrossScopes(
+          scopes,
+          "",
+          crystalIds,
+          "?listings=100&entries=0",
+          "listings"
+        ),
+        fetchBatchMap(
+          `https://universalis.app/api/v2/${BENCHMARK_WORLD}/{ids}`,
+          crystalIds,
+          6,
+          "?listings=10&entries=0",
+          1
+        ),
+      ]);
+
+      setProgress(85, "Evaluating Falling & Stable 24h crystal trends...");
+
+      const strictVerified = [];
+      for (const cid of crystalIds) {
+        const res = evaluateCandidate(
+          cid,
+          false,
+          seraphHistMap[cid],
+          buyHistMap[cid],
+          buyBoardMap[cid],
+          seraphBoardMap[cid],
+          nowTs,
+          cfg
+        );
+        if (res) strictVerified.push(res);
+      }
+
+      const fullPass = strictVerified
+        .filter((x) => x.estDailyProfit >= cfg.minDailyProfit)
+        .sort((a, b) => b.oppScore - a.oppScore);
+
+      let top3 = fullPass.slice(0, TOP_N);
+      let fallbackMsg = "";
+
+      if (top3.length < TOP_N) {
+        const poolMap = new Map(strictVerified.map((x) => [x.key, x]));
+
+        for (const cid of crystalIds) {
+          const key = `${cid}_0`;
+          if (poolMap.has(key)) continue;
+          const relaxed = evaluateCandidate(
+            cid,
+            false,
+            seraphHistMap[cid],
+            buyHistMap[cid],
+            buyBoardMap[cid],
+            seraphBoardMap[cid],
+            nowTs,
+            cfg,
+            { minRoiPct: 0.1, minSales24h: Math.min(cfg.minSales24h, 2) }
+          );
+          if (relaxed) poolMap.set(key, relaxed);
+        }
+
+        const allCrystals = [...poolMap.values()].sort((a, b) => b.oppScore - a.oppScore);
+        top3 = allCrystals.slice(0, TOP_N);
+
+        if (!top3.length) {
+          throw new Error(
+            "No elemental crystals currently show a positive after-tax spread on a Falling or Stable 24h server."
+          );
+        }
+
+        fallbackMsg = `Crystal Mode: ${fullPass.length} of 6 crystals cleared ${fmtSliderGil(cfg.minDailyProfit)}/day at ≥${cfg.minRoiPct}% ROI — showing the top ${top3.length} positive-spread crystals on Falling/Stable servers.`;
+      }
+
+      currentTop3 = {};
+      for (const x of top3) currentTop3[x.key] = x;
+
+      const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+      setProgress(100, `Crystal Mode finished in ${elapsed}s across all 6 elemental crystals.`);
+      renderTop3(top3, buyScope, "crystal", fallbackMsg);
+    }
+
+    async function runHighDemandScan(buyScope, cfg, startedAt) {
+      const snap = await getStage1Snapshot();
+      if (snap.fromCache) {
+        setProgress(70, "Using fresh market snapshot — filtering finalists...");
+      }
+
+      const minStage1Vel = Math.max(0.5, cfg.minSales24h * 0.45);
+      const stage1Hits = [];
+
+      for (const r of snap.rows) {
+        if (r.sVel < minStage1Vel) continue;
+        const bMin = buyScope === "North-America" ? r.regMin : r.dcMin;
+        if (!bMin) continue;
+
+        const taxedBuy = bMin * (1 + BUY_TAX);
+        const netUnit = r.sAvg * (1 - SELL_TAX) - taxedBuy;
+        if (netUnit <= 0) continue;
+
+        const roughRoi = (netUnit / taxedBuy) * 100;
+        if (roughRoi < cfg.minRoiPct * 0.70) continue;
+
+        const roughDailyProfit = netUnit * Math.max(1, r.sVel * cfg.marketShare);
+        if (roughDailyProfit >= cfg.minDailyProfit * 0.35) {
+          stage1Hits.push({ roughDailyProfit, iid: r.iid, hqFlag: r.hqFlag });
+        }
+      }
+
+      stage1Hits.sort((a, b) => b.roughDailyProfit - a.roughDailyProfit);
+
+      const selectedPairs = [];
+      const uniqueIds = [];
+      const seen = new Set();
+      for (const h of stage1Hits) {
+        if (uniqueIds.length >= STAGE1_TOP_CANDIDATES && !seen.has(h.iid)) continue;
+        selectedPairs.push([h.iid, h.hqFlag]);
+        if (!seen.has(h.iid)) {
+          seen.add(h.iid);
+          uniqueIds.push(h.iid);
+        }
+      }
+
+      if (!uniqueIds.length) {
+        throw new Error("No items matched your current filters. Try lowering Min Daily Profit, Min 24h Sales, or Min Net ROI.");
+      }
+
+      const nowTs = Math.floor(Date.now() / 1000);
+      setProgress(76, `Verifying 24h trends & live listings for top ${uniqueIds.length} items...`);
+
+      const [seraphHistMap, buyHistMap, buyBoardMap, seraphBoardMap] = await Promise.all([
+        fetchBatchMap(
+          `https://universalis.app/api/v2/history/${BENCHMARK_WORLD}/{ids}`,
+          uniqueIds,
+          24,
+          `?entriesWithin=${DAY}&entriesToReturn=2500`,
+          1
+        ),
+        fetchBatchMap(
+          `https://universalis.app/api/v2/history/${buyScope}/{ids}`,
+          uniqueIds,
+          10,
+          `?entriesWithin=${DAY}&entriesToReturn=2500`,
+          2
+        ),
+        fetchBatchMap(
+          `https://universalis.app/api/v2/${buyScope}/{ids}`,
+          uniqueIds,
+          16,
+          "?listings=150&entries=0",
+          2
+        ),
+        fetchBatchMap(
+          `https://universalis.app/api/v2/${BENCHMARK_WORLD}/{ids}`,
+          uniqueIds,
+          24,
+          "?listings=10&entries=0",
+          1
+        ),
+      ]);
+
+      setProgress(93, "Checking Falling & Stable 24h server trends...");
+
+      const verifiedAll = [];
+      for (const [iid, hqFlag] of selectedPairs) {
+        const res = evaluateCandidate(
+          iid,
+          hqFlag,
+          seraphHistMap[iid],
+          buyHistMap[iid],
+          buyBoardMap[iid],
+          seraphBoardMap[iid],
+          nowTs,
+          cfg
+        );
+        if (res) verifiedAll.push(res);
+      }
+
+      const strict = verifiedAll
+        .filter((x) => x.estDailyProfit >= cfg.minDailyProfit)
+        .sort((a, b) => b.oppScore - a.oppScore);
+
+      let top3 = strict.slice(0, TOP_N);
+      let fallbackMsg = "";
+
+      if (top3.length < TOP_N) {
+        verifiedAll.sort((a, b) => b.oppScore - a.oppScore);
+        top3 = verifiedAll.slice(0, TOP_N);
+        if (!top3.length) {
+          throw new Error(
+            "No items had a Falling or Stable 24h buy server matching your filters. Try lowering Min Daily Profit, Min 24h Sales, or Min Net ROI."
+          );
+        }
+        fallbackMsg = `Only ${strict.length} item(s) cleared ${fmtSliderGil(cfg.minDailyProfit)}/day with a Falling or Stable buy server — showing the closest verified runners-up.`;
+      }
+
+      setProgress(97, "Fetching item names...");
+      await resolveItemNames(top3.map((x) => x.itemId));
+      for (const x of top3) {
+        x.name = itemNameCache[x.itemId] || `Item #${x.itemId}`;
+      }
+
+      currentTop3 = {};
+      for (const x of top3) currentTop3[x.key] = x;
+
+      const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+      const cacheLabel = snap.fromCache ? " (cached market snapshot)" : ` across ${snap.totalScanned.toLocaleString()} items`;
+      setProgress(100, `Done in ${elapsed}s${cacheLabel}.`);
+      renderTop3(top3, buyScope, "high-demand", fallbackMsg);
+    }
+
+    async function runTycoonScan() {
       clearError();
+      const startedAt = performance.now();
       els.scanBtn.disabled = true;
       els.summaryCard.classList.add("hidden");
       els.detailCard.classList.add("hidden");
 
-      const buyScope = els.buyScope.value;
-      const aggScopeKey = buyScope === "North-America" ? "region" : "dc";
+      const buyScope = selectedBuyScope;
+      const mode = selectedAppMode;
       const cfg = {
-        buyTax: 0.05,
-        sellTax: parseFloat(els.sellTax.value),
         minRoiPct: parseFloat(els.minRoi.value),
-        minSales48h: parseInt(els.minSales.value, 10),
-        minDailyProfit: Math.max(0, parseFloat(els.minProfit.value) || 0),
+        minSales24h: parseInt(els.minSales.value, 10),
+        minDailyProfit: parseFloat(els.minProfit.value),
         marketShare: parseFloat(els.marketShare.value) / 100,
       };
 
       try {
-        setProgress(3, "Loading FFXIV world metadata...");
+        setProgress(5, "Connecting to Universalis...");
         await loadWorldMetadata();
 
-        setProgress(6, "Stage 1/2: Fetching marketable item IDs...");
-        const allIds = await fetchCandidateIds(els.scanMode.value);
-        const chunks = [];
-        for (let i = 0; i < allIds.length; i += 100) chunks.push(allIds.slice(i, i + 100));
-
-        const stage1Hits = [];
-        let completedChunks = 0;
-
-        setProgress(8, `Stage 1/2: Screening ${allIds.length.toLocaleString()} items across ${buyScope} vs. Seraph...`);
-
-        await runPool(chunks, 4, async (chunk) => {
-          const url = `https://universalis.app/api/v2/aggregated/${BENCHMARK_WORLD}/${chunk.join(",")}`;
-          const data = await fetchJsonWithRetry(url, 2);
-          for (const res of data?.results || []) {
-            const iid = Number(res.itemId);
-            if (!iid) continue;
-            for (const [hqFlag, sideKey] of [[false, "nq"], [true, "hq"]]) {
-              const side = res[sideKey];
-              if (!side) continue;
-              const sAvg = side.averageSalePrice?.world?.price;
-              const sVel = side.dailySaleVelocity?.world?.quantity;
-              const bMin = side.minListing?.[aggScopeKey]?.price;
-              if (!sAvg || !sVel || !bMin || sVel < 0.5) continue;
-
-              const taxedBuy = bMin * (1 + cfg.buyTax);
-              const netUnit = sAvg * (1 - cfg.sellTax) - taxedBuy;
-              if (netUnit <= 0) continue;
-
-              const roughRoi = (netUnit / taxedBuy) * 100;
-              if (roughRoi < cfg.minRoiPct * 0.75) continue;
-
-              const roughDailyProfit = netUnit * Math.max(1, sVel * cfg.marketShare);
-              if (roughDailyProfit >= cfg.minDailyProfit * 0.4) {
-                stage1Hits.push({ roughDailyProfit, iid, hqFlag });
-              }
-            }
-          }
-          completedChunks++;
-          const pct = 8 + Math.round((completedChunks / Math.max(1, chunks.length)) * 62);
-          setProgress(pct, `Stage 1/2: Screened ${completedChunks}/${chunks.length} batches (${stage1Hits.length} hits)...`);
-          await sleep(60);
-        });
-
-        stage1Hits.sort((a, b) => b.roughDailyProfit - a.roughDailyProfit);
-
-        const selectedPairs = [];
-        const uniqueIds = [];
-        const seen = new Set();
-        for (const h of stage1Hits) {
-          if (uniqueIds.length >= STAGE1_TOP_CANDIDATES && !seen.has(h.iid)) continue;
-          selectedPairs.push([h.iid, h.hqFlag]);
-          if (!seen.has(h.iid)) {
-            seen.add(h.iid);
-            uniqueIds.push(h.iid);
-          }
+        if (mode === "crystal") {
+          await runCrystalModeScan(buyScope, cfg, startedAt);
+        } else {
+          await runHighDemandScan(buyScope, cfg, startedAt);
         }
-
-        if (!uniqueIds.length) {
-          throw new Error("No items passed Stage 1 screening. Try lowering Min Daily Net Profit or Min Net ROI.");
-        }
-
-        const nowTs = Math.floor(Date.now() / 1000);
-        setProgress(74, `Stage 2/2: Pulling 48h Seraph history for ${uniqueIds.length} finalists...`);
-        const seraphHistMap = await fetchBatchMap(
-          `https://universalis.app/api/v2/history/${BENCHMARK_WORLD}/{ids}`,
-          uniqueIds,
-          35,
-          `?entriesWithin=${2 * DAY}&entriesToReturn=5000`
-        );
-
-        setProgress(84, `Stage 2/2: Pulling live ${buyScope} listings...`);
-        const buyBoardMap = await fetchBatchMap(
-          `https://universalis.app/api/v2/${buyScope}/{ids}`,
-          uniqueIds,
-          25,
-          "?listings=50&entries=0"
-        );
-
-        setProgress(92, "Stage 2/2: Checking live Seraph board for crashes...");
-        const seraphBoardMap = await fetchBatchMap(
-          `https://universalis.app/api/v2/${BENCHMARK_WORLD}/{ids}`,
-          uniqueIds,
-          25,
-          "?listings=10&entries=0"
-        );
-
-        const verifiedAll = [];
-        for (const [iid, hqFlag] of selectedPairs) {
-          const res = evaluateCandidate(
-            iid,
-            hqFlag,
-            seraphHistMap[iid],
-            buyBoardMap[iid],
-            seraphBoardMap[iid],
-            nowTs,
-            cfg
-          );
-          if (res) verifiedAll.push(res);
-        }
-
-        const strict = verifiedAll
-          .filter((x) => x.estDailyProfit >= cfg.minDailyProfit)
-          .sort((a, b) => b.oppScore - a.oppScore);
-
-        let top5 = strict.slice(0, 5);
-        let fallbackMsg = "";
-
-        if (top5.length < 5) {
-          verifiedAll.sort((a, b) => b.oppScore - a.oppScore);
-          top5 = verifiedAll.slice(0, 5);
-          if (!top5.length) {
-            throw new Error("No items cleared live order-book verification. Try lowering Min Daily Net Profit, Min Net ROI, or Min 48h Sales.");
-          }
-          fallbackMsg = `Only ${strict.length} item(s) cleared ${fmtGil(cfg.minDailyProfit)}/day; filled remaining slots with the closest verified runners-up.`;
-        }
-
-        setProgress(97, "Resolving item names...");
-        await resolveItemNames(top5.map((x) => x.itemId));
-        for (const x of top5) {
-          x.name = itemNameCache[x.itemId] || `Item #${x.itemId}`;
-        }
-
-        currentTop5 = {};
-        for (const x of top5) currentTop5[x.key] = x;
-
-        setProgress(100, `Done! Screened ${allIds.length.toLocaleString()} items → verified ${uniqueIds.length} finalists → loaded top ${top5.length}.`);
-        renderTop5(top5, buyScope, fallbackMsg);
       } catch (err) {
         showError(err.message || "Scan failed. Please try again in a few seconds.");
         setProgress(0, "Scan stopped.");
@@ -1136,4 +1975,3 @@
   </script>
 </body>
 </html>
-
